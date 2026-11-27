@@ -126,9 +126,9 @@ The project demonstrates:
 
 This project was created for the FA26 CS100H03 Roadmap Project by Group 3.
 
-- **Jennifer Nguyen** - Minesweeper implementation and flowchart; function breakdown and AI/resources documentation.
-- **Suditi Choudhury** - 2048 implementation and flowchart; function breakdown and test plan.
-- **Harshil Shah** - Main driver and menus, account and credit integration, administrative menu, input-validation tests, and Connect Four flowchart.
+- **Jennifer Nguyen** - Minesweeper implementation and flowchart; function breakdown and AI/resources documentation. Primarily wrote the core function documentation.
+- **Suditi Choudhury** - 2048 implementation and flowchart; function breakdown and test plan. Helped with documentation and implementation.
+- **Harshil Shah** - Main driver and menus, account and credit integration, administrative menu, input-validation tests, and Connect Four flowchart. Mainly contributed to code writing and debugging.
 
 ## Repository
 
