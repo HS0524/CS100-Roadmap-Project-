@@ -371,7 +371,7 @@ def show_admin_menu():
 # "{menu number}": {"name": "{item name}", "func": {function}},
 FUNCTIONS = {
     "1": {"name": "Game Engine", "func": show_game_menu},
-    "2": {"name": "Show Scores", "func": show_scores},
+    "2": {"name": "Show High Scores", "func": show_scores},
     "3": {
         "name": "Answer Questions: Get More Credits",
         "func": add_credits,
