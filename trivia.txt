@@ -1,0 +1,20 @@
+Which Python function displays text on the screen?;print();input();len();type();1
+Which symbol assigns a value to a variable?;==;=;!=;>=;2
+What is the index of the first item in a Python list?;0;1;-1;It depends on the list;1
+Which are Python Boolean values?;yes and no;on and off;True and False;1 and 2;3
+What does len() return?;The largest item;The number of items or characters;The data type;The last item;2
+Which character starts a single-line comment in Python?;//;#;!;%;2
+Which keyword begins a function definition?;func;function;define;def;4
+Which keyword starts a conditional statement?;if;when;check;case;1
+What type of value does input() return?;An integer;A list;A string;A Boolean;3
+Which function converts the string "12" to an integer?;int();str();float();list();1
+Which brackets are used to create a list?;{};[];();<>;2
+Which brackets are commonly used to create a tuple?;[];{};<>;();4
+Which brackets are used to create a dictionary?;{};[];();//;1
+Which loop is commonly used to go through each item in a list?;if loop;while each;for loop;repeat loop;3
+Which operator checks whether two values are equal?;=;==;!=;is not;2
+What values does range(3) produce?;0, 1, and 2;1, 2, and 3;0 and 3;3, 2, and 1;1
+What does list.append(item) do?;Removes the first item;Sorts the list;Prints the list;Adds an item to the end;4
+What does None usually represent in Python?;A number equal to zero;An empty string;The absence of a value;A false string;3
+Which keyword loads a module so its features can be used?;include;import;using;load;2
+What does elif mean in a conditional?;Else if;End loop;Each list item;Exit if;1

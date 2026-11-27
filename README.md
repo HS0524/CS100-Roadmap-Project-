@@ -1,214 +1,135 @@
-# Playmaze - Puzzle Games for Entertainment + CS Learning
+<!-- This README is written with GPT Codex using deep context -->
 
-Playmaze is a terminal-based virtual arcade that combines classic puzzle
-and strategy games with introductory computer science concepts. Designed
-for students who want to practice fundamental CS skills in an
-interactive environment, Playmaze turns concepts such as data types,
-arithmetic operations, and binary representation into part of the
-gameplay.
+# PlayMaze
 
-Players can choose from three games: **2048, Minesweeper, and Connect
-Four**. The project is developed in Python for the FA26 CS100H03 Roadmap
-Project.
+PlayMaze is a terminal arcade written in Python for the CS 100H Roadmap Project. Players create an account, use credits to launch games, earn credits by answering Python trivia, and view the arcade's top scores.
 
 ## Features
 
-### Main Menu and Game Selection
+- Account creation and login before entering the main menu.
+- Three starting credits for each new account.
+- A saved balance and win total for each account.
+- A Python trivia activity that awards one credit per correct answer.
+- A score screen showing up to ten players with at least one win.
+- Three game selections: Binary Connect Four, Arithmetic Minesweeper, and 2048.
 
--   Navigate the Playmaze terminal interface through menu options.
--   Select from the available games.
--   Validate user input and handle invalid menu selections.
--   Access an administrative menu for running input-validation tests.
+## Requirements
 
-### 2048 - Data Types and Typecasting
+- Python 3
+- A terminal that supports keyboard input and ANSI color codes
 
--   Play on a 4 × 4 game board.
--   Move tiles using directional keyboard input.
--   Work with tiles containing different Python data types, including
-    integers, floats, and strings.
--   Explore type compatibility through tile merging. Compatible values
-    can be combined, while incompatible types are handled through error
-    checking.
+The project uses Python's standard library; no packages need to be installed.
 
-### Minesweeper - Arithmetic Expressions
+## Run the Arcade
 
--   Play on a minefield displayed in the terminal.
--   Use the surrounding cells to determine the number of adjacent mines.
--   Interpret arithmetic expressions displayed on cells rather than
-    relying only on conventional numeric clues.
--   Practice arithmetic evaluation while identifying safe cells and
-    mines.
+Open a terminal in the project folder and run:
 
-### Connect Four - Binary Representation
-
--   Play Connect Four on a shared game board.
--   Use a target integer and binary representation as part of the
-    planned educational gameplay.
--   Practice converting decimal integers into binary and applying binary
-    logic to the game.
-
-### Planned Stretch Goal: CS Trivia and Credits
-
--   Load computer science trivia questions and answers from text files.
--   Randomize questions to reduce repetition.
--   Use timed questions to add a speed-based challenge.
--   Award additional game credits for correct answers.
--   Use file handling to save and retrieve player scores and game
-    statistics.
-
-> **Development note:** The trivia and credit system, cross-game score
-> persistence, and some of the educational game mechanics were
-> identified as development goals in the project milestones. Their
-> availability depends on the final implementation.
-
-## How to Play
-
-1.  Start the program using the instructions below.
-2.  Navigate the main menu using the displayed options.
-3.  Select a game from the game selection menu.
-4.  Follow the prompts displayed in the terminal to enter moves and
-    interact with the game.
-5.  Use valid menu choices and game inputs. Invalid entries are handled
-    by the program.
-
-The project design includes an arcade-style credit system in which
-players begin with credits to access games and can earn more by
-answering CS trivia questions.
-
-## Getting Started
-
-### Prerequisites
-
--   Python 3
--   A terminal or command-line interface
--   Git (optional, for cloning the repository)
-
-### Installation
-
-Clone the repository:
-
-``` bash
-git clone https://github.com/HS0524/CS100-Roadmap-Project-.git
-```
-
-Navigate into the project directory:
-
-``` bash
-cd CS100-Roadmap-Project-
-```
-
-Run the main driver program:
-
-``` bash
-python driver.py
-```
-
-If your system uses `python3` to run Python, use:
-
-``` bash
+```bash
 python3 driver.py
 ```
 
-## Computer Science Concepts
+On systems where `python` runs Python 3, this also works:
 
-Playmaze applies concepts introduced in CS100, including:
-
--   **Variables and Data Types:** Store scores, turns, game states, and
-    tile values.
--   **Lists and Nested Lists:** Represent game data and two-dimensional
-    game boards.
--   **Loops and Conditional Statements:** Control gameplay, process
-    moves, and evaluate game outcomes.
--   **Functions:** Organize menu navigation, game logic, board creation,
-    input processing, and win/loss detection.
--   **User Input and Validation:** Process menu selections, player
-    moves, and quiz answers.
--   **Dictionaries:** Organize menu options, functions, questions,
-    answers, and score information.
--   **Python Modules:** Use modules such as `random` and `time` for
-    randomized gameplay and timed features.
--   **File I/O:** Support loading trivia questions and saving player
-    statistics.
-
-## Project Structure
-
-The project is organized around a main driver program and separate game
-implementations.
-
-``` text
-CS100-Roadmap-Project-/
-│
-├── driver.py          # Main program, menus, and game navigation
-├── connect4.py        # Connect Four game
-├── minesweeper.py     # Minesweeper game
-├── 2048.py            # 2048 game implementation (if named this way)
-├── README.md          # Project documentation
-└── ...
+```bash
+python driver.py
 ```
 
-The exact filenames may vary depending on the final repository
-structure.
+The first screen lets you log in, create an account, or exit. After logging in, the main menu shows your username, credit balance, and saved wins.
 
-## Team Members
+## Accounts and Credits
 
-  -----------------------------------------------------------------------
-  Team Member                         Contributions
-  ----------------------------------- -----------------------------------
-  **Jennifer Nguyen**                 Minesweeper implementation and
-                                      flowchart; function breakdown and
-                                      AI/resources documentation.
+The account system is implemented in `accounts.py`. Account records are saved in `accounts.txt`, one account per line, using this format:
 
-  **Suditi Choudhury**                2048 implementation and flowchart;
-                                      function breakdown and test plan.
+```text
+username;password;balance;wins
+```
 
-  **Harshil Shah**                    Main driver program, menu systems,
-                                      administrative menu,
-                                      input-validation tests, and Connect
-                                      Four flowchart.
-  -----------------------------------------------------------------------
+For example, a new account starts with a balance of `3` and `0` wins. The file is created when the first account is made. Do not edit the number fields as text; balance and wins must be integers.
 
-## Testing
+Launching a game costs one credit. The Clear and Exit options do not cost credits. The trivia option can be used to earn credits when the balance is low.
 
-The project design includes tests for the following scenarios:
+### Earn Credits with Python Trivia
 
-  -----------------------------------------------------------------------
-  Test Category           Example                 Expected Result
-  ----------------------- ----------------------- -----------------------
-  Typical Input           Select a game with      The program accepts the
-                          sufficient credits.     selection and launches
-                                                  the game.
+Choose **Answer Questions: Get More Credits** from the main menu. The arcade reads questions from `trivia.txt` and randomly selects one. Each question has four numbered choices. Enter the number of your answer:
 
-  Invalid Input           Enter an invalid menu   The program displays an
-                          option.                 error message and
-                                                  returns to the menu.
+- A correct answer is shown in green and adds one credit to the signed-in account.
+- After a correct answer, choose whether to try another question for another credit.
+- A wrong answer is shown in red. Choose `y` to retry the same question or `n` to return to the main menu.
+- Questions do not repeat during the same trivia visit.
 
-  Unusual Input           Attempt to launch a     The program prevents
-                          game with insufficient  access and displays an
-                          credits.                appropriate message.
+Each line in `trivia.txt` contains six semicolon-separated fields: the question, four choices, and the correct choice number (`1` through `4`). Keep semicolons out of the question and choice text because they separate the fields.
 
-  Stretch Goal            Answer CS trivia        The program awards
-                          questions correctly.    additional credits.
-  -----------------------------------------------------------------------
+```text
+Question text;First choice;Second choice;Third choice;Fourth choice;2
+```
 
-## Development Tools and Resources
+The supplied file contains 20 beginner Python questions.
 
--   **Python** - Main programming language.
--   **Git and GitHub** - Version control and team collaboration.
--   **ChatGPT** - Used as a thinking partner for brainstorming,
-    planning, debugging, code review, and feedback.
--   **Python documentation and course materials** - Used as programming
-    references.
+### Scores
 
-AI tools supported the development process but were not intended to
-replace the team's problem-solving or generate complete game
-implementations. Team members are responsible for understanding and
-explaining the code they submit.
+Choose **Show Scores** from the main menu to see up to ten accounts with at least one saved win, ordered from most wins to fewest. The current account format stores a total win count, not the number of games played, so the leaderboard ranks by wins rather than calculating a win percentage.
+
+Connect Four updates the signed-in account's win count when the target pattern is completed. Other games do not currently update the saved win count.
+
+## Games
+
+### Binary Connect Four
+
+Players 1 and 2 cooperate as the red team. The computer drops a random yellow bit before each player's turn, so the sequence is computer, Player 1, computer, Player 2, and so on. Yellow bits count toward the target pattern too; a random computer move can help complete it or make it harder to build.
+
+At the start of a round, the game displays a decimal number from 0 to 15 and its four-bit binary representation. Players take turns choosing a column and entering a bit (`0` or `1`). The team wins when any four connected board entries spell the target bits horizontally, vertically, or diagonally. The pattern can read in either direction. The game ends in a draw if the board fills first.
+
+Enter `h` at either move prompt to see the instructions or `q` to leave the game.
+
+### Arithmetic Minesweeper
+
+Choose Easy (5 by 5), Medium (10 by 10), or Hard (15 by 15). Reveal every safe square without hitting a mine. A clue shows an arithmetic expression whose value is the number of nearby mines; for example, `2 * 2` represents four mines. The first reveal is always safe.
+
+- Enter a coordinate such as `A1` to reveal a square.
+- Enter `F A1` to flag or unflag a suspected mine.
+- Enter `H` for instructions or `Q` to return to the arcade.
+
+You win by revealing every safe square. Flags are reminders and do not count as revealed squares.
+
+### 2048
+
+The 2048 selection currently starts a 4 by 4 board demonstration with two random tiles. Tiles may be integers, floats, or strings. The full move, merge, and win gameplay is not implemented yet.
+
+## Project Files
+
+```text
+driver.py       Main menus, game selection, trivia, and score display
+accounts.py     Account creation, login, file storage, and account updates
+accounts.txt    Saved account records (created when an account is made)
+trivia.txt      Beginner Python multiple-choice questions
+Connect4.py     Cooperative binary Connect Four
+minesweeper.py  Arithmetic Minesweeper
+game2048.py     2048 board demonstration
+README.md       Project documentation
+```
+
+The driver and each game are separate Python modules. `accounts.update_account()` is the shared function for saving credit changes and adding wins.
+
+## Computer Science Concepts
+
+The project demonstrates:
+
+- Variables, numbers, strings, and Boolean values.
+- Lists and nested lists for game boards and trivia questions.
+- Loops and conditionals for menus, validation, and game rules.
+- Functions and modules for organizing the arcade.
+- Dictionaries for menu choices and account records.
+- Random selection for trivia and game elements.
+- File input and output for saved accounts and loaded questions.
+
+## Team
+
+This project was created for the FA26 CS100H03 Roadmap Project by Group 3.
+
+- **Jennifer Nguyen** - Minesweeper implementation and flowchart; function breakdown and AI/resources documentation.
+- **Suditi Choudhury** - 2048 implementation and flowchart; function breakdown and test plan.
+- **Harshil Shah** - Main driver and menus, account and credit integration, administrative menu, input-validation tests, and Connect Four flowchart.
 
 ## Repository
 
-[CS100 Roadmap Project -
-GitHub](https://github.com/HS0524/CS100-Roadmap-Project-)
-
-------------------------------------------------------------------------
-
-*FA26-CS100H03 \| Roadmap Project \| Group 3*
+[CS100 Roadmap Project on GitHub](https://github.com/HS0524/CS100-Roadmap-Project-)
