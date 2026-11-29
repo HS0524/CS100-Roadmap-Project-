@@ -132,9 +132,7 @@ This project was created for the FA26 CS100H03 Roadmap Project by Group 3.
 
 ## AI Use Statement
 
-AI was used as a supporting tool while developing the project. It drafted the README and also helped explain Python concepts to the team with which we included in the project after learning about them. We also used it to reason through complex math, including how Connect Four checks for four bits in horizontal, vertical, and diagonal directions, and how Minesweeper uses mathematical logic to count neighboring mines and turns those counts into arithmetic clues. We compared these explanations with our program and revised our approach until the team could understand what the AI was doing and why. AI was useful for identifying edge cases that we overlooked and writing test cases for the admin test program. Our team wrote the core game logic and made the final decisions about how each feature should work.
-
-
+AI was used as a supporting tool while developing the project and  It drafted the README file and explained Python concepts. The explanations were compared to the program and we changed our approach until the team could understand what the AI was doing and why. AI was useful for identifying edge cases that we overlooked and writing test cases for the admin test program. Ai helped with logical math too for bit checking in multiple directions, and counting mines and turning them into arithmetic clues. Our team wrote the core game logic and made the final decisions about how each feature should work.
 
 ## Repository
 
