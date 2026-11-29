@@ -1,7 +1,7 @@
 # Binary Connect Four
 
-import random
-import accounts
+import random     # used for random computer obstacle input
+import accounts   # used adding a win to win count
 
 # Define num rows and columns
 ROWS = 6
@@ -26,7 +26,7 @@ def show_board(board, player, target, target_bits, computer_column, computer_bit
     print("  Target in 4-bit binary: " + BLUE + BRIGHT + target_bits + RESET)
     print()
 
-    if computer_column >= 0:
+    if (computer_column >= 0):
         print(
             "  Computer randomly dropped a "
             + YELLOW
@@ -63,14 +63,16 @@ def show_board(board, player, target, target_bits, computer_column, computer_bit
         print()
         print(BLUE + "    +---+---+---+---+---+---+---+" + RESET)
 
-    print()
+    print() # New line
     print("  Type H for help or Q to quit.")
-    print()
+    print() # New line
 
 
 def show_help():
     """Show the game instructions."""
-    print()
+    print() # New line
+
+    # print help info
     print(GREEN + "BINARY CONNECT FOUR - HELP" + RESET)
     print("Players 1 and 2 work together as the red team.")
     print("The goal is to connect four bits in a row that spell the target.")
@@ -86,11 +88,8 @@ def show_help():
 
 def has_binary_connect_four(board, target_bits):
     """Check for four bits spelling the target in any direction."""
-    directions = []
-    directions.append((0, 1))
-    directions.append((1, 0))
-    directions.append((1, 1))
-    directions.append((1, -1))
+    directions = [(0, 1), (1, 0), (1, 1), (1, -1)]
+    
 
     # Each direction is a change in row and column for the next space.
     # (0, 1) checks across, (1, 0) checks down,
@@ -119,6 +118,7 @@ def has_binary_connect_four(board, target_bits):
                 has_four_bits = True
 
                 # Look at the starting space and the next three spaces.
+                # Build the four-bit pattern while confirming every space is filled
                 for offset in range(4):
                     check_row = row + offset * row_step
                     check_column = column + offset * column_step
@@ -132,6 +132,7 @@ def has_binary_connect_four(board, target_bits):
 
                 if has_four_bits:
                     # Either direction along the line counts as spelling the target.
+                    # Reverse the target so a line can match from either end
                     reversed_bits = ""
                     for bit_number in range(3, -1, -1):
                         reversed_bits = reversed_bits + target_bits[bit_number]
@@ -145,22 +146,26 @@ def has_binary_connect_four(board, target_bits):
 
 
 def play_game():
-    
     """Run cooperative binary Connect Four with random computer obstacles."""
+    
+    # Create a separate row list so each board position can change on its own
     board = []
 
+    # create new rows and columns for how many row and columns are defined by constant
     for row in range(ROWS):
         new_row = []
         for column in range(COLUMNS):
             new_row.append(None)
         board.append(new_row)
 
+    # A number from zero to fifteen fits in the four bits needed for a win
     target = random.randint(0, 15)
     target_bits = format(target, "04b")
     player = 1
 
     while True:
         # The computer always makes a random move before the next human turn.
+        # Full columns are skipped so the random move always has room to land
         open_columns = []
         for column in range(COLUMNS):
             if board[0][column] is None:
@@ -172,14 +177,17 @@ def play_game():
             input("Press Enter to return to the game menu: ")
             return
 
+        # The computer picks an open column and a random bit without a strategy
         computer_column = random.choice(open_columns)
         computer_bit = random.randint(0, 1)
 
+        # Search from the bottom so the computer piece falls to the lowest space
         for row in range(ROWS - 1, -1, -1):
             if board[row][computer_column] is None:
                 board[row][computer_column] = ("computer", computer_bit)
                 break
 
+        # Yellow bits count too, so the computer can complete the target by chance
         if has_binary_connect_four(board, target_bits):
             if accounts.current_account is not None:
                 accounts.update_account(
@@ -195,10 +203,12 @@ def play_game():
                 computer_column,
                 computer_bit,
             )
+
             print("The bits spell the target. Players 1 and 2 win together!")
             input("Press Enter to return to the game menu: ")
             return
 
+        # The top row tells us whether every column has filled up
         board_is_full = True
         for column in range(COLUMNS):
             if board[0][column] is None:
@@ -232,6 +242,7 @@ def play_game():
             column_choice = input("Player " + str(player) + ", choose a column (1-7): ")
             column_choice = column_choice.strip()
 
+            # Let players request help without losing the current turn
             if column_choice.lower() == "h":
                 show_help()
                 input("Press Enter to return to the game: ")
@@ -245,6 +256,7 @@ def play_game():
                 )
                 continue
 
+            # check for key to quit
             if column_choice.lower() == "q":
                 print("Thanks for playing Binary Connect Four!")
                 return
@@ -253,26 +265,29 @@ def play_game():
                 print("Thanks for playing Binary Connect Four!")
                 return
 
+            # Check the input before converting it to a column number
             if not column_choice.isdigit():
                 print("Please enter a number from 1 to 7.")
                 continue
 
             chosen_number = int(column_choice)
 
+            # column range validation
             if chosen_number < 1:
-                print("Please choose a column from 1 to 7.")
+                print("Please choose a column from 1 to 7")
                 continue
             if chosen_number > COLUMNS:
-                print("Please choose a column from 1 to 7.")
+                print("Please choose a column from 1 to 7")
                 continue
 
+            # convert to index position
             column = chosen_number - 1
 
             if board[0][column] is not None:
                 print("That column is full. Choose another one.")
                 column = -1
 
-        bit = -1
+        bit = -1 # initial value
 
         while bit == -1:
             bit_choice = input("Choose a bit (0 or 1): ")
@@ -299,6 +314,7 @@ def play_game():
                 print("Thanks for playing Binary Connect Four!")
                 return
 
+            # chack for input and set
             if bit_choice == "0":
                 bit = 0
             elif bit_choice == "1":
@@ -306,12 +322,14 @@ def play_game():
             else:
                 print("Please enter 0 or 1.")
 
+        # Search from the bottom so the player's bit follows gravity
         for row in range(ROWS - 1, -1, -1):
             if board[row][column] is None:
                 board[row][column] = ("players", bit)
                 break
 
         if has_binary_connect_four(board, target_bits):
+            # Save the shared team win to the signed-in user's account
             if accounts.current_account is not None:
                 accounts.update_account(
                     accounts.current_account["username"],
@@ -324,7 +342,9 @@ def play_game():
             input("Press Enter to return to the game menu: ")
             return
 
+        # Win checks
         board_is_full = True
+
         for column in range(COLUMNS):
             if board[0][column] is None:
                 board_is_full = False
@@ -342,5 +362,4 @@ def play_game():
 
 
 if __name__ == "__main__":
-    
-    play_game()
+    play_game() # run play_game method when main is called
