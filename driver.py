@@ -1,9 +1,11 @@
 import minesweeper  # connect to the Minesweeper program
 import game2048   # connect to the 2048 game program
 import Connect4  # connect to the Connect4 program
+import accounts  # account creation, login, and saved player information
 
 import os  # Used for clearing terminal for readability 
 import sys  # Used to terminate program
+import random # Used for randomly selecting triva questions
 
 # Color Scheme
 GREEN = "\033[92m"                  # Menu headers and accepted messages
@@ -11,7 +13,6 @@ RED = "\033[91m"                    # Error and invalid messages
 BLUE = "\033[38;2;135;206;235m"     # Input prompts
 ORANGE = "\033[38;2;255;165;0m"     # Input response
 RESET = "\033[0m"                   # Reset to default
-
 
 def end_game():
     """Terminate Program"""
@@ -25,15 +26,164 @@ def clear_terminal():
 
 
 def blue_input(prompt):
-    """Display prompt in blue and typed input in orange."""
+    """Display prompt in blue and typed input in orange"""
     user_input = input(f"{BLUE}{prompt}{ORANGE}").strip()
     print(RESET, end="")
     return user_input
 
 
 def red_print(message):
-    """Display errors and invalid messages in red."""
+    """Display errors and invalid messages in red"""
     print(f"{RED}{message}{RESET}")
+
+def blue_print(message):
+    """print in blue"""
+    print(f"{BLUE}{message}{RESET}")
+
+
+TRIVIA_FILE = os.path.join(os.path.dirname(__file__), "trivia.txt")
+
+
+def load_trivia_questions():
+    """Read trivia questions from the text file"""
+    questions = []
+
+    try:
+        file = open(TRIVIA_FILE, "r", encoding="utf-8")
+    except FileNotFoundError:
+        red_print("Trivia question file was not found")
+        return questions
+
+    for line in file:
+        
+        fields = line.strip().split(";") # Each trivia row stores one question, four choices, and an answer number
+
+        # Keep only rows that point to one of the four displayed choices
+        if len(fields) == 6:
+            if fields[5] in ("1", "2", "3", "4"):
+                questions.append(fields)
+
+    file.close() # close the fgil 
+    return questions
+
+
+def add_credits():
+    """Ask Python trivia questions and add one credit for each correct answer"""
+    questions = load_trivia_questions()
+
+    if len(questions) == 0:
+        red_print("No trivia questions are available.")
+        return
+
+    while len(questions) > 0:
+        
+        # Remove selected questions so they do not repeat if more credits want to be added
+        question = random.choice(questions)
+        questions.remove(question)
+
+        # Question print structure
+        print(f"\n{GREEN}Python Trivia{RESET}")
+        print(question[0])
+        print("1. " + question[1])
+        print("2. " + question[2])
+        print("3. " + question[3])
+        print("4. " + question[4])
+
+        got_question_right = False # Flag for correct or incorrect
+
+        while got_question_right == False:
+            answer = blue_input("Choose an answer (1-4): ") # Ask input
+
+            # If answer is not any of the choices, prompt to select a choice
+            if answer not in ("1", "2", "3", "4"):
+                red_print("Please choose an answer from 1 to 4")
+                continue
+
+                # If user choice is the answrr, add balance
+            if answer == question[5]:
+                # Save the new balance so it remains after the program closes
+                current_balance = accounts.current_account["balance"]
+                
+                new_balance = current_balance + 1    # Increment balance by one
+
+                # use update_account function to update the current balance in file to the new balance
+                accounts.update_account(
+                    accounts.current_account["username"],
+                    new_balance=new_balance,
+                )
+
+                print(f"{GREEN}Correct! One credit was added to the account{RESET}")
+                got_question_right = True
+            else:
+                
+                # print in red and prompt for a try again
+                red_print("Incorrect")
+
+                while True:
+                    try_again = blue_input("Try this question again? (y/n): ").lower()
+
+                    if try_again == "y":
+                        break
+                    elif try_again == "n":
+                        return
+                    else:
+                        print("Please enter y or n")
+
+                # double check
+                if try_again == "y":
+                    continue
+
+        while True:
+            answer_another = blue_input(
+                "Would you like another question for one more credit? (y/n): "
+            ).lower()
+
+            if answer_another == "y":
+                break
+            elif answer_another == "n":
+                return
+            else:
+                print("Please enter y or n")
+
+    print("You have answered all available questions") # if not questions reamin
+
+
+def show_scores():
+    """Display up to ten users with the most wins"""
+    saved_accounts = accounts.load_accounts()
+    players = []
+
+    for username in saved_accounts:
+        wins = saved_accounts[username]["wins"]
+
+        # Only players with at least one recorded win appear on the score list
+        if wins > 0:
+            players.append((username, wins))
+
+
+    # Put the player with the most wins first in the list
+    # Move the player with more wins ahead of the current position
+    for first_position in range(len(players)):
+        for next_position in range(first_position + 1, len(players)):
+            if players[next_position][1] > players[first_position][1]:
+                saved_player = players[first_position]
+                players[first_position] = players[next_position]
+                players[next_position] = saved_player
+
+    print(f"\n{GREEN}Top Players{RESET}")
+
+    # If no accounts, print this and return
+    if len(players) == 0:
+        print("No players have won a game yet")
+        return
+
+    # Loop through players and check username and win counts and display
+    place = 1
+    for username, wins in players:
+        if place > 10:
+            break
+        print(str(place) + ". " + username + " - " + str(wins) + " wins")
+        place = place + 1
 
 
 def test_menu_template(menu_function, test_input, expected_result):
@@ -105,7 +255,7 @@ def admin_run_test():
     test_menu_template(show_game_menu, " ", False)
     test_menu_template(show_game_menu, "1.0", False)
     test_menu_template(show_game_menu, "abc123", False)
-
+    
 
 # A dictionary containing the name and the function reference for game storage
 # When adding games please follow the function naming convention for clear code
@@ -130,15 +280,15 @@ def show_game_menu(test_input=None):
     a valid option is selected.
 
     Returns -> None: This function exits the loop and returns if the user presses
-    Enter without a choice, otherwise it runs until a valid game completes.
+    Enter without a choice, otherwise it runs until a valid game completes
     """
-
     while True:
         print(f"{GREEN}\nGame Engine{RESET}")
 
         for number, game_data in GAMES.items():
             print(f"    {number}: {game_data['name']}")
 
+        # If test input is filled run the test, else prompt input from user
         if test_input is not None:
             choice = str(test_input).strip()
         else:
@@ -154,17 +304,40 @@ def show_game_menu(test_input=None):
 
         for number, game_data in GAMES.items():
             if choice == number or choice.casefold() == game_data["name"].casefold():
+                
                 selected_game = game_data
                 break
 
         if selected_game is not None:
+           
             # During testing, validate only; do not launch the game.
             if test_input is not None:
                 return True
 
-            selected_game["func"]()
+            # Clear and Exit do not use credits, but each actual game costs one
+            if selected_game["name"] == "Clear":
+                selected_game["func"]()
+            
+            elif selected_game["name"] == "Exit":
+                selected_game["func"]()
+
+            # check current user balance, decrement and update balance in file and run game 
+            elif accounts.current_account["balance"] > 0:
+                # Update the saved account before starting the selected game
+                new_balance = accounts.current_account["balance"] - 1
+                accounts.update_account(
+                    accounts.current_account["username"],
+                    new_balance=new_balance,
+                )
+                print("\n\n\n\n\n") # Creates space when transitioning from driver
+                selected_game["func"]() # execute dictionary function
+            else:
+
+                # Print this if too low credits
+                red_print("Not enough credits to play, recharge through main menu")
         else:
-            red_print("That game is not available yet.")
+            # Print this if choice doesnt exists
+            red_print("That game is not available yet")
 
             if test_input is not None:
                 return False
@@ -186,13 +359,14 @@ def show_admin_menu():
     a global dictionary of options and names. It accepts user input, validates it
     against the available numbers or names and executes the corresponding function.
 
-    Returns -> None: This function runs with password and does not return a value.
+    Returns -> None: This function runs with password and does not return a value
     """
 
+    # define the admin menu password
     adminPass = "admin123"
-    password = blue_input("Enter admin password: ")
+    password = blue_input("Enter admin password: ") # prompt in blue
 
-    clear_terminal()
+    clear_terminal() # clear terminal
 
     if password != adminPass:
         red_print("password invalid")
@@ -201,6 +375,7 @@ def show_admin_menu():
     while password == adminPass:
         print(f"{GREEN}\nAdmin Menu\n{RESET}")
 
+        # Loop and display admin options from dictionary
         for number, option_data in ADMIN.items():
             name = option_data["name"]
             print(f"{number}: {name}")
@@ -219,7 +394,7 @@ def show_admin_menu():
         if selected_option:
             selected_option["func"]()  # Add () to execute the stored function
         else:
-            red_print("\n Invalid choice. Please try again.")
+            red_print("\n Invalid choice. Please try again")
 
 
 # A dictionary containing the name and the function reference for game storage
@@ -227,10 +402,10 @@ def show_admin_menu():
 # "{menu number}": {"name": "{item name}", "func": {function}},
 FUNCTIONS = {
     "1": {"name": "Game Engine", "func": show_game_menu},
-    "2": {"name": "Show Scores", "func": lambda: print("\nScores")},
+    "2": {"name": "Show High Scores", "func": show_scores},
     "3": {
         "name": "Answer Questions: Get More Credits",
-        "func": lambda: print("\ncredits"),
+        "func": add_credits,
     },
     "4": {
         "name": "Admin Controls",
@@ -248,6 +423,12 @@ def show_main_menu(test_input=None):
 
     while True:
         print(f"{GREEN}\nPlayMaze OS\n{RESET}")
+
+        if accounts.current_account is not None:
+            # Show the signed-in user's latest saved account totals
+            blue_print("User: " + accounts.current_account["username"])
+            blue_print("Balance: " + str(accounts.current_account["balance"]) + " credits")
+            blue_print("Wins: " + str(accounts.current_account["wins"]) + "\n")
 
         for number, option_data in FUNCTIONS.items():
             print(f"{number}: {option_data['name']}")
@@ -271,11 +452,15 @@ def show_main_menu(test_input=None):
 
             selected_option["func"]()
         else:
-            red_print("Invalid choice. Please try again.")
+            red_print("Invalid choice. Please try again") # choice doesnt exist
 
             if test_input is not None:
                 return False
 
 
 if __name__ == "__main__":
-    show_main_menu()
+    
+    # Run account_access function first which prompt to create account or login, 
+    # only once that is completed, run the driver
+    if accounts.account_access() == True:
+        show_main_menu()
