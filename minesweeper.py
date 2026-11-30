@@ -4,25 +4,30 @@ letters = "ABCDEFGHIJKLMNO"
 # Each level stores: board size, minimum mines, maximum mines.
 difficulties = {"1": (5, 5, 8), "2": (10, 15, 25), "3": (15, 30, 50)}
 
+questions = (
+    ("print(7 // 3)", "2", "Floor division rounds the quotient down to 2."),
+    ("print(17 % 5)", "2", "17 divided by 5 leaves a remainder of 2."),
+    ("print([4, 8, 12][1])", "8", "List indices start at 0, so index 1 is the second item."),
+    ("total = 0\nfor n in range(3):\n    total += n\nprint(total)", "3", "range(3) produces 0, 1, and 2, whose sum is 3."),
+)
+
 
 def show_tutorial():
-    """Explain normal Minesweeper rules and our arithmetic variation."""
-    print("\nReveal every safe square without hitting a mine.")
-    print("Each clue counts mines in the eight surrounding squares,")
-    print("including diagonals. Our clues are arithmetic expressions:")
-    print("2 * 2 means FOUR adjacent mines; 6 // 3 means TWO.")
-    print("// is integer division and % gives the remainder.")
-    print("A dot (.) means zero adjacent mines and opens nearby safe squares.")
-    print("Your first reveal is always safe.")
-    print("\nEnter A1 to reveal column A, row 1 (lowercase works too).")
-    print("Enter F A1 to flag/unflag a suspected mine; flags block reveals.")
-    print("Flags are reminders: you win by revealing all safe squares.")
-    print("Enter Q to return to the arcade. '-' means an unopened square.\n")
+    """Show the original tutorial, followed by the arithmetic rules."""
+    print('Minesweeper is a single-player puzzle video game where the goal is to clear a rectangular board containing hidden "mines" or bombs without detonating any of them.')
+    print("Your first click is always safe and reveals an initial area of the board or a number.\nBelow is a new minesweeper field. Try inputting a string value correlating with the coordinates of the square you choose (e.g A1, B2, C3, etc.)")
+    print("The board is split into a grid of small squares or cells. When you click a safe square, it shows a number. This number tells you exactly how many hidden mines are touching that square - vertically, horizontally, and diagonally.")
+
+    print("\nIn this version, a clue is an arithmetic expression, such as 2 * 2 for four nearby mines.")
+    print("A dot means zero nearby mines. Reveal every safe square to win.")
+    print("If you hit a mine, predict the output of a Python snippet.")
+    print("A correct answer defuses the mine. A wrong answer ends the round.")
+    print("Use F A1 to flag or unflag, H for help, and Q to quit.\n")
 
 
 def create_board(size, value):
     """Make independent rows, so changing one row cannot change another."""
-    return [[value for col in range(size)] for row in range(size)]
+    return [[value for _ in range(size)] for _ in range(size)]
 
 
 def validate_input(coordinate, size):
@@ -73,6 +78,24 @@ def adjacent_mines(real_field, row, col):
         if real_field[r][c] == '*':
             count += 1
     return count
+
+
+def ask_defusal_question():
+    """Return True for a correct answer, False for a wrong one, or None to quit."""
+    code, answer, explanation = random.choice(questions)
+    print("\nYou found a mine! What does this Python code print?")
+    print(code)
+    while True:
+        response = input("Output (Q to return): ").strip()
+        if response.upper() == 'Q':
+            return None
+        digits = response.removeprefix('-')
+        if digits.isascii() and digits.isdigit():
+            break
+        print("Enter a whole number or Q.")
+    print(f"Correct! {explanation}" if response == answer
+        else f"Incorrect. It prints {answer}. {explanation}")
+    return response == answer
 
 
 def arithmetic_op(x):
@@ -234,11 +257,27 @@ def play_game():
             continue
         if real_field is None:
             real_field = place_mines(size, mine_count, row, col)
-        if not reveal_square(real_field, user_field, row, col):
-            display_board(user_field, mine_count, real_field)
-            print("You hit a mine! * shows mines; X shows misplaced flags.")
-            print(f"Final score: {count_revealed(user_field)}")
-            return {"status": "lost", "score": count_revealed(user_field)}
+        if real_field[row][col] == '*':
+            defused = ask_defusal_question()
+            score = count_revealed(user_field)
+            if defused is None:
+                return {"status": "quit", "score": score}
+            if not defused:
+                display_board(user_field, mine_count, real_field)
+                print("The mine exploded! * shows mines; X shows misplaced flags.")
+                print(f"Final score: {score}")
+                return {"status": "lost", "score": score}
+
+            real_field[row][col] = 0
+            mine_count -= 1
+            # Removing a mine changes only the clues in adjacent squares.
+            for r, c in neighbors(row, col, size):
+                if user_field[r][c] not in ('-', 'F'):
+                    count = adjacent_mines(real_field, r, c)
+                    user_field[r][c] = arithmetic_op(count) if count else '.'
+            print("Mine defused. Nearby clues have been updated.")
+
+        reveal_square(real_field, user_field, row, col)
         if check_win(real_field, user_field):
             display_board(user_field, mine_count)
             print("You win! You revealed every safe square.")
