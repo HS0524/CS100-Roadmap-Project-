@@ -75,6 +75,28 @@ Connect Four updates the signed-in account's win count when the target pattern i
 
 Choose **Admin Controls** and enter password `admin123`. This will allow the user to see the admin menu and can run input test cases to check if all cases are handled correctly. An empty return will return the user back to main menu
 
+
+**Sample Tests:**
+
+    1: Game Engine
+    2: Show High Scores
+    3: Answer Questions: Get More Credits
+    4: Admin Controls
+    c: Clear
+    x: Exit
+    Invalid choice. Please try again
+
+`   PASS | Input: '1.0' | Expected: False | Actual: False`
+
+    Game Engine
+    1: Binary Connect Four
+    2: Arithmatic Minesweeper
+    3: Typecasting 2048
+    c: Clear
+    x: Exit
+
+`   PASS | Input: 'Binary Connect Four' | Expected: True | Actual: True`
+
 ## Games
 
 ### Binary Connect Four
