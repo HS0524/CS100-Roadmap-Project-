@@ -71,6 +71,10 @@ Choose **Show Scores** from the main menu to see up to ten accounts with at leas
 
 Connect Four updates the signed-in account's win count when the target pattern is completed. Other games do not currently update the saved win count.
 
+### Admin Menu
+
+Choose **Admin Controls** and enter password `admin123`. This will allow the user to see the admin menu and can run input test cases to check if all cases are handled correctly. An empty return will return the user back to main menu
+
 ## Games
 
 ### Binary Connect Four
@@ -91,10 +95,15 @@ Choose Easy (5 by 5), Medium (10 by 10), or Hard (15 by 15). Reveal every safe s
 
 You win by revealing every safe square. Flags are reminders and do not count as revealed squares.
 
-### 2048
+### Typecasting 2048
 
-The 2048 selection currently starts a 4 by 4 board demonstration with two random tiles. Tiles may be integers, floats, or strings. The full move, merge, and win gameplay is not implemented yet.
+A Python twist on the classic 2048 puzzle game! Instead of standard numerical tiles, each tile is randomly assigned one of three data types: integers (int), floating-point numbers (float), or strings (str). Players must slide and merge tiles while navigating Python's type system. Tiles can only merge when both their numerical values and data types match. For example, `4` and `4.0` have the same numerical value but different data types, triggering a simulated TypeError and preventing the merge.
 
+- Use `W`, `A`, `S`, or `D` to move tiles up, left, down, or right.
+- Matching tiles of the same data type merge into a tile with double the value.
+- Type mismatches trigger a simulated Python TypeError traceback, but the game continues without merging the tiles.
+
+Enter Q to quit the game. How high can you score before running out of valid moves?
 ## Project Files
 
 ```text
@@ -126,9 +135,9 @@ The project demonstrates:
 
 This project was created for the FA26 CS100H03 Roadmap Project by Group 3.
 
-- **Jennifer Nguyen** - Minesweeper implementation and flowchart; function breakdown and AI/resources documentation. Primarily wrote the core function documentation.
-- **Suditi Choudhury** - 2048 implementation and flowchart; function breakdown and test plan. Helped with documentation and implementation.
-- **Harshil Shah** - Main driver and menus, account and credit integration, administrative menu, input-validation tests, and Connect Four flowchart. Mainly contributed to code writing and debugging.
+- **Jennifer Nguyen** - Minesweeper implementation and flowchart; function breakdown and AI/resources documentation. Wrote documentation and code.
+- **Suditi Choudhury** - 2048 implementation and flowchart; function breakdown and test plan. Wrote documentation and code.
+- **Harshil Shah** - Main driver and menus, account and credit integration, administrative menu, input-validation tests, and Connect Four flowchart. Contributed mainly to coding.
 
 ## AI Use Statement
 

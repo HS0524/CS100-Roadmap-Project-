@@ -1,4 +1,5 @@
-import random
+import random     # used for random computer input
+import accounts   # used to add a win to the win count
 
 letters = "ABCDEFGHIJKLMNO"
 # Each level stores: board size, minimum mines, maximum mines.
@@ -280,6 +281,13 @@ def play_game():
         reveal_square(real_field, user_field, row, col)
         if check_win(real_field, user_field):
             display_board(user_field, mine_count)
+
+            if accounts.current_account is not None:
+                accounts.update_account(
+                    accounts.current_account["username"],
+                    add_win=True,
+                )
+
             print("You win! You revealed every safe square.")
             print(f"Final score: {count_revealed(user_field)}")
             return {"status": "won", "score": count_revealed(user_field)}

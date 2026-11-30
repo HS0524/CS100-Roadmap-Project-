@@ -1,7 +1,7 @@
 # Binary Connect Four
 
 import random     # used for random computer obstacle input
-import accounts   # used adding a win to win count
+import accounts   # used to add a win to the win count
 
 # Define num rows and columns
 ROWS = 6

@@ -1,4 +1,4 @@
-import random
+import random  # used for random computer input
 
 def create_board():
     """Initializes a 4x4 grid with empty cells and spawns two starting tiles."""

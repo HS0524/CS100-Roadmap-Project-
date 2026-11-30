@@ -1,11 +1,11 @@
 import minesweeper  # connect to the Minesweeper program
-import game2048   # connect to the 2048 game program
-import Connect4  # connect to the Connect4 program
-import accounts  # account creation, login, and saved player information
+import game2048     # connect to the 2048 game program
+import Connect4     # connect to the Connect4 program
+import accounts     # account creation, login, and saved player information
 
-import os  # Used for clearing terminal for readability 
-import sys  # Used to terminate program
-import random # Used for randomly selecting triva questions
+import os           # Used for clearing terminal for readability 
+import sys          # Used to terminate program
+import random       # Used for randomly selecting triva questions
 
 # Color Scheme
 GREEN = "\033[92m"                  # Menu headers and accepted messages
@@ -92,13 +92,16 @@ def add_credits():
         got_question_right = False # Flag for correct or incorrect
 
         while got_question_right == False:
-            answer = blue_input("Choose an answer (1-4): ") # Ask input
+            answer = blue_input("Choose an answer (1-4) or q to quit: ").lower() # Ask input
 
             # If answer is not any of the choices, prompt to select a choice
-            if answer not in ("1", "2", "3", "4"):
+            if answer not in ("1", "2", "3", "4","q"):
                 red_print("Please choose an answer from 1 to 4")
                 continue
 
+            if(answer == 'q'):
+                return
+            
                 # If user choice is the answrr, add balance
             if answer == question[5]:
                 # Save the new balance so it remains after the program closes
@@ -114,6 +117,7 @@ def add_credits():
 
                 print(f"{GREEN}Correct! One credit was added to the account{RESET}")
                 got_question_right = True
+            
             else:
                 
                 # print in red and prompt for a try again
@@ -133,18 +137,7 @@ def add_credits():
                 if try_again == "y":
                     continue
 
-        while True:
-            answer_another = blue_input(
-                "Would you like another question for one more credit? (y/n): "
-            ).lower()
-
-            if answer_another == "y":
-                break
-            elif answer_another == "n":
-                return
-            else:
-                print("Please enter y or n")
-
+        
     print("You have answered all available questions") # if not questions reamin
 
 
@@ -208,53 +201,70 @@ def test_menu_template(menu_function, test_input, expected_result):
 
 
 def admin_run_test():
-    # Replace actions temporarily so no games launch during tests
-    FUNCTIONS["1"]["func"] = lambda: None
-    FUNCTIONS["2"]["func"] = lambda: None
-    FUNCTIONS["3"]["func"] = lambda: None
-    FUNCTIONS["c"]["func"] = lambda: None
-    FUNCTIONS["x"]["func"] = lambda: None
+    # copy original functions here so it does not freeze the program after 
+    # running validation tests and can restore after completion
+    original_functions = {} 
+    
+    for key in FUNCTIONS:
+        original_functions[key] = FUNCTIONS[key]["func"]
 
-    GAMES["1"]["func"] = lambda: None
-    GAMES["2"]["func"] = lambda: None
-    GAMES["3"]["func"] = lambda: None
+    original_games = {}
+    for key in GAMES:
+        original_games[key] = GAMES[key]["func"]
 
-    # Test main menu
-    test_menu_template(show_main_menu, "1", True)
-    test_menu_template(show_main_menu, "game engine", True)
-    test_menu_template(show_main_menu, " 1 ", True)
-    test_menu_template(show_main_menu, "Show Scores", True)
-    test_menu_template(show_main_menu, "Answer Questions: Get More Credits", True)
-    test_menu_template(show_main_menu, "0", True)
-    test_menu_template(show_main_menu, "Exit", True)
+    try:
+        # Replace actions temporarily so no games launch during tests
+        FUNCTIONS["1"]["func"] = lambda: None
+        FUNCTIONS["2"]["func"] = lambda: None
+        FUNCTIONS["3"]["func"] = lambda: None
+        FUNCTIONS["c"]["func"] = lambda: None
+        FUNCTIONS["x"]["func"] = lambda: None
 
-    # Invalid main menu inputs
-    test_menu_template(show_main_menu, "invalid", False)
-    test_menu_template(show_main_menu, "99", False)
-    test_menu_template(show_main_menu, "-1", False)
-    test_menu_template(show_main_menu, "Game", False)
-    test_menu_template(show_main_menu, "engine", False)
-    test_menu_template(show_main_menu, "", False)
-    test_menu_template(show_main_menu, "1.0", False)
-    test_menu_template(show_main_menu, "None", False)
+        GAMES["1"]["func"] = lambda: None
+        GAMES["2"]["func"] = lambda: None
+        GAMES["3"]["func"] = lambda: None
 
-    # Test game menu
-    test_menu_template(show_game_menu, "1", True)
-    test_menu_template(show_game_menu, "Connect Four", True)
-    test_menu_template(show_game_menu, " 1 ", True)
-    test_menu_template(show_game_menu, "2", True)
-    test_menu_template(show_game_menu, "minesweeper", True)
-    test_menu_template(show_game_menu, "2048", True)
+        # Test main menu
+        test_menu_template(show_main_menu, "1", True)
+        test_menu_template(show_main_menu, "game engine", True)
+        test_menu_template(show_main_menu, " 1 ", True)
+        test_menu_template(show_main_menu, "Show Scores", True)
+        test_menu_template(show_main_menu, "Answer Questions: Get More Credits", True)
+        test_menu_template(show_main_menu, "0", True)
+        test_menu_template(show_main_menu, "Exit", True)
 
-    # Invalid game menu inputs
-    test_menu_template(show_game_menu, "invalid", False)
-    test_menu_template(show_game_menu, "-1", False)
-    test_menu_template(show_game_menu, "Connect", False)
-    test_menu_template(show_game_menu, "Mine", False)
-    test_menu_template(show_game_menu, "", False)
-    test_menu_template(show_game_menu, " ", False)
-    test_menu_template(show_game_menu, "1.0", False)
-    test_menu_template(show_game_menu, "abc123", False)
+        # Invalid main menu inputs
+        test_menu_template(show_main_menu, "invalid", False)
+        test_menu_template(show_main_menu, "99", False)
+        test_menu_template(show_main_menu, "-1", False)
+        test_menu_template(show_main_menu, "Game", False)
+        test_menu_template(show_main_menu, "engine", False)
+        test_menu_template(show_main_menu, "", False)
+        test_menu_template(show_main_menu, "1.0", False)
+        test_menu_template(show_main_menu, "None", False)
+
+        # Test game menu
+        test_menu_template(show_game_menu, "1", True)
+        test_menu_template(show_game_menu, "Binary Connect Four", True)
+        test_menu_template(show_game_menu, "2", True)
+        test_menu_template(show_game_menu, "Arithmatic minesweeper", True)
+        test_menu_template(show_game_menu, "Typecasting 2048", True)
+
+        # Invalid game menu inputs
+        test_menu_template(show_game_menu, "invalid", False)
+        test_menu_template(show_game_menu, "-1", False)
+        test_menu_template(show_game_menu, "Connect", False)
+        test_menu_template(show_game_menu, "Mine", False)
+        test_menu_template(show_game_menu, "", False)
+        test_menu_template(show_game_menu, " ", False)
+        test_menu_template(show_game_menu, "1.0", False)
+        test_menu_template(show_game_menu, "abc123", False)
+    finally:
+        for key in original_functions:
+            FUNCTIONS[key]["func"] = original_functions[key]
+
+        for key in original_games:
+            GAMES[key]["func"] = original_games[key]
     
 
 # A dictionary containing the name and the function reference for game storage
@@ -262,9 +272,9 @@ def admin_run_test():
 # "{menu number}": {"name": "{game name}", "func": {gameRef.function}},
 GAMES = {
     
-    "1": {"name": "Connect Four", "func": Connect4.play_game},
-    "2": {"name": "Minesweeper", "func": minesweeper.play_game},
-    "3": {"name": "2048", "func": game2048.play_game},
+    "1": {"name": "Binary Connect Four", "func": Connect4.play_game},
+    "2": {"name": "Arithmatic Minesweeper", "func": minesweeper.play_game},
+    "3": {"name": "Typecasting 2048", "func": game2048.play_game},
     "c": {"name": "Clear", "func": clear_terminal},
     "x": {"name": "Exit", "func": end_game},
 }
@@ -345,7 +355,7 @@ def show_game_menu(test_input=None):
 
 ADMIN = {
     "1": {"name": "Test Menu Inputs", "func": admin_run_test},
-    "c": {"name": "Exit", "func": clear_terminal},
+    "c": {"name": "Clear", "func": clear_terminal},
     "x": {"name": "Exit", "func": end_game},
     # "5": {"name": "Game 5",       "func": play_game_5},
 }
@@ -380,9 +390,12 @@ def show_admin_menu():
             name = option_data["name"]
             print(f"{number}: {name}")
 
-        choice = blue_input("\nSelect an option (number or name): ")
+        choice = blue_input("\nSelect an option (Enter to Return): ")
 
         selected_option = None
+
+        if(choice == ''):
+            return
 
         # Loop through values in FUNCTIONS dictionary and determine execution
         for number, option_data in ADMIN.items():
@@ -413,8 +426,6 @@ FUNCTIONS = {
     },
     "c": {"name": "Clear", "func": clear_terminal},
     "x": {"name": "Exit", "func": end_game},
-    
-    # "5": {"name": "Game 5",       "func": play_game_5},
 }
 
 
