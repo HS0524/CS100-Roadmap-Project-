@@ -78,6 +78,7 @@ Choose **Admin Controls** and enter password `admin123`. This will allow the use
 
 **Sample Tests:**
 
+```text
     1: Game Engine
     2: Show High Scores
     3: Answer Questions: Get More Credits
@@ -86,7 +87,7 @@ Choose **Admin Controls** and enter password `admin123`. This will allow the use
     x: Exit
     Invalid choice. Please try again
 
-`   PASS | Input: '1.0' | Expected: False | Actual: False`
+    PASS | Input: '1.0' | Expected: False | Actual: False
 
     Game Engine
     1: Binary Connect Four
@@ -95,7 +96,8 @@ Choose **Admin Controls** and enter password `admin123`. This will allow the use
     c: Clear
     x: Exit
 
-`   PASS | Input: 'Binary Connect Four' | Expected: True | Actual: True`
+    PASS | Input: 'Binary Connect Four' | Expected: True | Actual: True
+```
 
 ## Games
 
@@ -126,7 +128,11 @@ A Python twist on the classic 2048 puzzle game! Instead of standard numerical ti
 - Type mismatches trigger a simulated Python TypeError traceback, but the game continues without merging the tiles.
 
 Enter Q to quit the game. How high can you score before running out of valid moves?
+
 ## Project Files
+
+Note: Make sure all files are in same folder or directory. 
+Run driver.py as that is the starting point of the program
 
 ```text
 driver.py       Main menus, game selection, trivia, and score display
@@ -155,7 +161,7 @@ The project demonstrates:
 
 ## Team
 
-This project was created for the FA26 CS100H03 Roadmap Project by Group 3.
+This project was created for the NJIT FA26 CS100H03 Roadmap Project by Group 3.
 
 - **Jennifer Nguyen** - Minesweeper implementation and flowchart; function breakdown and AI/resources documentation. Wrote documentation and code.
 - **Suditi Choudhury** - 2048 implementation and flowchart; function breakdown and test plan. Wrote documentation and code.
@@ -163,7 +169,7 @@ This project was created for the FA26 CS100H03 Roadmap Project by Group 3.
 
 ## AI Use Statement
 
-AI was used as a supporting tool while developing the project and  It drafted the README file and explained Python concepts. The explanations were compared to the program and we changed our approach until the team could understand what the AI was doing and why. AI was useful for identifying edge cases that we overlooked and writing test cases for the admin test program. Ai helped with logical math too for bit checking in multiple directions, and counting mines and turning them into arithmetic clues. Our team wrote the core game logic and made the final decisions about how each feature should work.
+The ChatGPT AI model was used as a supporting tool while developing the project, and it explained Python concepts as well as guided us when writing the README. The explanations were compared to the program, and we changed our approach until the team could understand what the AI was doing and why. AI was useful for identifying edge cases that we overlooked and writing test cases for the admin test program. Our team wrote the core game logic and made the final decisions about how each feature should work.
 
 ## Repository
 
