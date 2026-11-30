@@ -226,11 +226,14 @@ def admin_run_test():
 
         # Test main menu
         test_menu_template(show_main_menu, "1", True)
+        test_menu_template(show_main_menu, "2", True)
+        test_menu_template(show_main_menu, "3", True)
         test_menu_template(show_main_menu, "game engine", True)
         test_menu_template(show_main_menu, " 1 ", True)
-        test_menu_template(show_main_menu, "Show Scores", True)
+        test_menu_template(show_main_menu, "Show High Scores", True)
         test_menu_template(show_main_menu, "Answer Questions: Get More Credits", True)
-        test_menu_template(show_main_menu, "0", True)
+        test_menu_template(show_main_menu, "c", True)
+        test_menu_template(show_main_menu, "x", True)
         test_menu_template(show_main_menu, "Exit", True)
 
         # Invalid main menu inputs
@@ -245,6 +248,9 @@ def admin_run_test():
 
         # Test game menu
         test_menu_template(show_game_menu, "1", True)
+        test_menu_template(show_game_menu, "3", True)
+        test_menu_template(show_game_menu, "x", True)
+        test_menu_template(show_game_menu, "c", True)
         test_menu_template(show_game_menu, "Binary Connect Four", True)
         test_menu_template(show_game_menu, "2", True)
         test_menu_template(show_game_menu, "Arithmatic minesweeper", True)
